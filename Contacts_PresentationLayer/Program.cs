@@ -75,12 +75,12 @@ namespace contactsProject
 
 
             Contact contact = new Contact();
-            contact.FirstName = "kareem";
-            contact.LastName = "mostafa";
-            contact.Phone = "018465222";
-            contact.Email = "kareem@yahoo.com";
-            contact.Address = "sa 089";
-            contact.DateOfBirth = new DateTime(2003,3,12,5,12,55);
+            contact.FirstName = "john";
+            contact.LastName = "doe";
+            contact.Phone = "33462282";
+            contact.Email = "john@yahoo.com";
+            contact.Address = "saint 089";
+            contact.DateOfBirth = new DateTime(1999,1,4,5,12,55);
             contact.CountryID = 2;
             contact.ImagePath = null;
 
@@ -91,15 +91,17 @@ namespace contactsProject
             if (Contact.AddContact(contact))
             {
                 Console.WriteLine("sucess");
-            }else
+            }
+            else
             {
                 Console.WriteLine("failure");
             }
 
-                PrintContactCard(contact);
+            PrintContactCard(contact);
 
 
-        
+            
+
                 
         }
     }

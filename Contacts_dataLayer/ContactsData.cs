@@ -1,0 +1,143 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Contacts_dataLayer
+{
+    
+
+    public class ContactsData
+    {
+        //returns true if found and false if not
+        public static bool FindContactFromID(int contactID, out string firstName, out string lastName, out string email
+            , out string phone , out string address, out DateTime? dateOfBirth, out int countryID, out string imagePath)
+        {
+            bool found = false;
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"select * from contacts where contactID = @contactID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@contactID", contactID);
+
+            SqlDataReader reader = null;
+
+
+            firstName = "";
+            lastName = "";
+            phone = "";
+            email = "";
+            address = "";
+            countryID = -1;
+            imagePath = "";
+            dateOfBirth = null;
+
+
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    found = true;
+                    firstName = reader["firstname"] as string;
+                    lastName = reader["lastname"] as string;
+                    phone = reader["phone"] as string;
+                    email = reader["email"] as string;
+                    address = reader["address"] as string;
+                    countryID = (int)reader["countryID"];
+                    imagePath = reader["imagepath"] as string;
+                    dateOfBirth = reader["dateOfBirth"] as DateTime?;
+                }
+               
+
+            }
+            catch 
+            {
+                found = false;
+            }
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+            return found;
+        }
+
+
+        public static bool AddNewContact(ref int contactID,string firstName,  string lastName,  string email
+            , string phone, string address, DateTime? dateOfBirth, int countryID, string imagePath)
+        {
+
+            bool success = false;
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"INSERT INTO [Contacts]
+                                        ([FirstName]
+                                        ,[LastName]
+                                        ,[Email]
+                                        ,[Phone]
+                                        ,[Address]
+                                        ,[DateOfBirth]
+                                        ,[CountryID]
+                                        ,[ImagePath])
+                                    VALUES
+                                        (@firstname
+                                        ,@lastname
+                                        ,@email
+                                        ,@phone
+                                        ,@address
+                                        ,@dateOfBirth
+                                        ,@countryID
+                                        ,@imagePath);  select scope_identity(); ";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@firstname", firstName);
+            command.Parameters.AddWithValue("@lastname", lastName);
+            command.Parameters.AddWithValue("@email", email);
+            command.Parameters.AddWithValue("@phone", phone);
+            command.Parameters.AddWithValue("@address", address);
+            command.Parameters.AddWithValue("@dateOfBirth", (object)dateOfBirth ?? DBNull.Value);  //both sides of ?? either the same type or one is base class of other , and casting to object is fine 
+            command.Parameters.AddWithValue("@countryID", countryID);
+
+            if(String.IsNullOrWhiteSpace(imagePath))
+            command.Parameters.AddWithValue("@imagePath", DBNull.Value);
+            else
+                command.Parameters.AddWithValue("@imagePath", imagePath);
+
+            int insertedID;
+
+            try
+            {
+                connection.Open();
+                Object obj = command.ExecuteScalar();
+
+                if(obj != null && int.TryParse(obj.ToString(),out insertedID))
+                {
+                    success = true;
+                    contactID = insertedID;
+                }
+
+            }
+            catch
+            {
+                success = false;
+
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+
+        }
+    }
+}
