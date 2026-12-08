@@ -90,12 +90,25 @@ namespace contactsProject
                 contact.CountryID = 2;
                 contact.ImagePath = null;
 
-                if (Contact.UpdateContact(contact))
+                if (contact.UpdateContact())
                  Console.WriteLine("sucess");
                 else
                     Console.WriteLine("failure");
 
                 PrintContactCard(contact);
+            }
+        }
+
+        public static void TestDeleteContact(int id)
+        {
+
+            if (Contact.DeleteContact(id))
+            {
+                Console.WriteLine("success");
+            }
+            else
+            {
+                Console.WriteLine("failure");
             }
         }
         static void Main(string[] args)
@@ -126,10 +139,10 @@ namespace contactsProject
 
 
 
-            testUpdateContact(18);
+            //testUpdateContact(18);
 
 
-      
+            TestDeleteContact(170);
 
                 
         }

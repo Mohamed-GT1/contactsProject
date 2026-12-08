@@ -197,5 +197,39 @@ namespace Contacts_dataLayer
             return success;
 
         }
+
+        public static bool DeleteContact(int id)
+        {
+            bool success = false;
+
+            if (id < 0)
+             return false;
+
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = "delete contacts where contactid = @contactid";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@contactid", id);
+            int rowsAffected = -1;
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+                if(rowsAffected > 0)
+                success = true;
+            }
+            catch
+            {
+                success = false;
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+        }
     }
 }

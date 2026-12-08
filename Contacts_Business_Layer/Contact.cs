@@ -22,7 +22,7 @@ namespace Contacts_Business_Layer
         public int CountryID { get; set; }
         public string ImagePath { get; set; }
        
-        public Mode mode;
+        public Mode mode { get; private set; }
 
         public Contact()
         {
@@ -79,18 +79,18 @@ namespace Contacts_Business_Layer
 
      
 
-        public static bool AddContact(Contact contact)
+        public bool AddContact()
         {
-            if (contact == null)
+            if (mode == Mode.Update)
                 return false;
-
+            
             int ID = -1;
 
-            if(ContactsData.AddNewContact(ref ID, contact.FirstName, contact.LastName, contact.Email, contact.Phone
-                ,contact.Address, contact.DateOfBirth, contact.CountryID, contact.ImagePath))
+            if(ContactsData.AddNewContact(ref ID, FirstName, LastName, Email, Phone
+                ,Address,DateOfBirth, CountryID, ImagePath))
             {
-                contact.ContactID = ID;
-                contact.mode = Mode.Update;
+                ContactID = ID;
+                mode = Mode.Update;
                 return true;
             }
             else
@@ -98,22 +98,27 @@ namespace Contacts_Business_Layer
                 return false;
             }
 
-
         }
 
-        public static bool UpdateContact(Contact contact)
+        public bool UpdateContact()
         {
-            if (contact == null || contact.ContactID < 0 || contact.mode == Mode.AddNew)
+            if (mode == Mode.AddNew)
                 return false;
 
-           return ContactsData.UpdateContact(contact.ContactID,contact.FirstName,contact.LastName,contact.Email,contact.Phone
-                ,contact.Address,contact.DateOfBirth,contact.CountryID,contact.ImagePath);
+           return ContactsData.UpdateContact(ContactID,FirstName,LastName,Email,Phone
+                ,Address,DateOfBirth,CountryID,ImagePath);
         
         }
 
        
 
+        public static bool DeleteContact(int id)
+        {
+            if (id <= 0)
+                return false;
 
+            return ContactsData.DeleteContact(id); 
+        }
 
     }
 }
