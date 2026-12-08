@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,6 +36,8 @@ namespace Contacts_dataLayer
             countryID = -1;
             imagePath = "";
             dateOfBirth = null;
+
+         
 
 
             try
@@ -231,5 +235,45 @@ namespace Contacts_dataLayer
 
             return success;
         }
+
+
+        public static DataTable GetContactsList()
+        {
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = "select * from contacts";
+            SqlCommand command = new SqlCommand(query, connection);
+
+            DataTable dt = new DataTable();
+            SqlDataReader reader = null;
+            try
+            {
+                connection.Open();
+                 reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader);
+                }
+
+
+            }
+            catch(Exception e)
+            {
+                Debug.WriteLine(e.Message);
+            }
+            finally
+            {
+                connection?.Close();
+                reader?.Close();
+            }
+
+            return dt;
+        }
+
+
+
+
+
     }
 }

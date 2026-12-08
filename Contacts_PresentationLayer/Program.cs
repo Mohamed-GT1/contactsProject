@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Diagnostics;
 using Contacts_Business_Layer;
 
@@ -111,6 +112,20 @@ namespace contactsProject
                 Console.WriteLine("failure");
             }
         }
+
+        public static void TestPrintAllContacts()
+        {
+            DataTable dt = Contact.GetContactsList();
+
+            if ( dt == null || dt.Rows.Count == 0 )
+                Console.WriteLine("error");
+                
+            foreach(DataRow row in dt.Rows)
+            {
+
+                Console.WriteLine(row["contactid"] +" "+ row["firstname"] + " " + row["lastname"]);
+            }
+        }
         static void Main(string[] args)
         {
             //PrintContactCard(Contact.FindContact(2));
@@ -142,9 +157,11 @@ namespace contactsProject
             //testUpdateContact(18);
 
 
-            TestDeleteContact(170);
+            //TestDeleteContact(170);
 
-                
+            TestPrintAllContacts();
+
+            //Console.ReadKey();
         }
     }
 }
