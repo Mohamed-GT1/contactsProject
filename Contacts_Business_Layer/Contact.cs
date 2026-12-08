@@ -101,6 +101,18 @@ namespace Contacts_Business_Layer
 
         }
 
+        public static bool UpdateContact(Contact contact)
+        {
+            if (contact == null || contact.ContactID < 0 || contact.mode == Mode.AddNew)
+                return false;
+
+           return ContactsData.UpdateContact(contact.ContactID,contact.FirstName,contact.LastName,contact.Email,contact.Phone
+                ,contact.Address,contact.DateOfBirth,contact.CountryID,contact.ImagePath);
+        
+        }
+
+       
+
 
 
     }

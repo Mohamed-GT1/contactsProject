@@ -70,37 +70,66 @@ namespace contactsProject
 
             return contact;
         }
-        static void Main(string[] args)
+
+        static void testUpdateContact(int id)
         {
+            Contact contact = Contact.FindContact(id);
 
-
-            Contact contact = new Contact();
-            contact.FirstName = "john";
-            contact.LastName = "doe";
-            contact.Phone = "33462282";
-            contact.Email = "john@yahoo.com";
-            contact.Address = "saint 089";
-            contact.DateOfBirth = new DateTime(1999,1,4,5,12,55);
-            contact.CountryID = 2;
-            contact.ImagePath = null;
-
-
-            //PrintContactCard(Contact.FindContact(2));
-
-
-            if (Contact.AddContact(contact))
+            if (contact == null)
             {
-                Console.WriteLine("sucess");
+                Console.WriteLine("contact not found");
             }
             else
             {
-                Console.WriteLine("failure");
+                contact.FirstName = "islam";
+                contact.LastName = "yousef";
+                contact.Phone = "010367454";
+                contact.Email = "islam@yahoo.com";
+                contact.Address = "tima 919";
+                contact.DateOfBirth = new DateTime(1990, 10, 1, 12, 30, 55);
+                contact.CountryID = 2;
+                contact.ImagePath = null;
+
+                if (Contact.UpdateContact(contact))
+                 Console.WriteLine("sucess");
+                else
+                    Console.WriteLine("failure");
+
+                PrintContactCard(contact);
             }
+        }
+        static void Main(string[] args)
+        {
+            //PrintContactCard(Contact.FindContact(2));
 
-            PrintContactCard(contact);
+            //Contact contact = new Contact();
+            //contact.FirstName = "john";
+            //contact.LastName = "doe";
+            //contact.Phone = "33462282";
+            //contact.Email = "john@yahoo.com";
+            //contact.Address = "saint 089";
+            //contact.DateOfBirth = new DateTime(1999,1,4,5,12,55);
+            //contact.CountryID = 2;
+            //contact.ImagePath = null;
 
 
-            
+            //if (Contact.AddContact(contact))
+            //{
+            //    Console.WriteLine("sucess");
+            //}
+            //else
+            //{
+            //    Console.WriteLine("failure");
+            //}
+
+            //PrintContactCard(contact);
+
+
+
+            testUpdateContact(18);
+
+
+      
 
                 
         }

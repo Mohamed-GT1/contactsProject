@@ -9,7 +9,7 @@ namespace Contacts_dataLayer
 {
     
 
-    public class ContactsData
+    public static class ContactsData
     {
         //returns true if found and false if not
         public static bool FindContactFromID(int contactID, out string firstName, out string lastName, out string email
@@ -129,6 +129,64 @@ namespace Contacts_dataLayer
             {
                 success = false;
 
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+
+        }
+
+        public static bool UpdateContact(int contactID, string firstname, string lastname, string email
+            , string phone, string address, DateTime? dateOfBirth, int countryID, string imagePath)
+        {
+            bool success = false;
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"
+                            UPDATE [Contacts]
+                               SET [FirstName] = @firstname
+                                  ,[LastName] = @lastname
+                                  ,[Email] = @email
+                                  ,[Phone] = @phone
+                                  ,[Address] = @address
+                                  ,[DateOfBirth] = @dateOfbirth
+                                  ,[CountryID] = @countryID
+                                  ,[ImagePath] = @imagepath
+                             WHERE contactID = @contactID
+                            ";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@firstname", firstname);
+            command.Parameters.AddWithValue("@lastname", lastname);
+            command.Parameters.AddWithValue("@phone", phone);
+            command.Parameters.AddWithValue("@email", email);
+            command.Parameters.AddWithValue("@address", address);
+            command.Parameters.AddWithValue("@dateofbirth", (object)dateOfBirth ?? DBNull.Value);
+            command.Parameters.AddWithValue("@countryID", countryID);
+            command.Parameters.AddWithValue("@imagePath", (string.IsNullOrWhiteSpace(imagePath) ? (object)DBNull.Value : imagePath));
+            command.Parameters.AddWithValue("@contactID", contactID);
+
+
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
+                    success = true;
+                
+
+
+            }catch
+            {
+                //add error log later 
             }
             finally
             {
