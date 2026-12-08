@@ -126,5 +126,9 @@ namespace Contacts_Business_Layer
             return ContactsData.GetContactsList();
         }
 
+        public static bool DoesContactExists(int id)
+        {
+            return ContactsData.DoesContactExists(id);
+        }
     }
 }

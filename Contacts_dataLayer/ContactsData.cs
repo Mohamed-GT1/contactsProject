@@ -256,7 +256,7 @@ namespace Contacts_dataLayer
                     dt.Load(reader);
                 }
 
-
+                
             }
             catch(Exception e)
             {
@@ -264,8 +264,8 @@ namespace Contacts_dataLayer
             }
             finally
             {
-                connection?.Close();
                 reader?.Close();
+                connection?.Close();
             }
 
             return dt;
@@ -273,7 +273,31 @@ namespace Contacts_dataLayer
 
 
 
+        public static bool DoesContactExists(int id)
+        {
+            SqlConnection connection = DataAccessSettings.GetConnection();
+            string query = @"select 1 from contacts where contactID = @contactID";
 
+            SqlCommand command = new SqlCommand(query, connection);
+            //command.Parameters.AddWithValue("@contactid", id);
+            command.Parameters.Add("@contactid", SqlDbType.Int).Value = id; //same as above
+            bool exists = false;
+            try
+            {
+                connection.Open();
+                object obj = command.ExecuteScalar();
+                exists = (obj != null);
+            }catch(Exception e)
+            {
+                Debug.WriteLine(e.Message);
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+            return exists;
+        }
 
     }
 }

@@ -126,6 +126,14 @@ namespace contactsProject
                 Console.WriteLine(row["contactid"] +" "+ row["firstname"] + " " + row["lastname"]);
             }
         }
+
+        public static void TestDoesContactExists(int id)
+        {
+            if (Contact.DoesContactExists(id))
+                Console.WriteLine("the contact exists");
+            else
+                Console.WriteLine("contact doesnt exists");
+        }
         static void Main(string[] args)
         {
             //PrintContactCard(Contact.FindContact(2));
@@ -159,7 +167,9 @@ namespace contactsProject
 
             //TestDeleteContact(170);
 
-            TestPrintAllContacts();
+            //TestPrintAllContacts();
+
+            TestDoesContactExists(200);
 
             //Console.ReadKey();
         }
