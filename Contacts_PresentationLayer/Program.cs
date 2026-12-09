@@ -26,6 +26,28 @@ namespace contactsProject
             Console.WriteLine($"the imagePath : {contact.ImagePath}");
         }
 
+        public static void TestAddContact()
+        {
+            Contact contact = new Contact();
+            contact.FirstName = "john";
+            contact.LastName = "doe";
+            contact.Phone = "33462282";
+            contact.Email = "john@yahoo.com";
+            contact.Address = "saint 089";
+            contact.DateOfBirth = new DateTime(1999, 1, 4, 5, 12, 55);
+            contact.CountryID = 2;
+            contact.ImagePath = null;
+
+
+            if (contact.AddContact())
+            {
+                Console.WriteLine("sucess");
+            }
+            else
+            {
+                Console.WriteLine("failure");
+            }
+        }
         public static Contact ReadContactFromUser()
         {
             Contact contact = new Contact();
@@ -134,44 +156,43 @@ namespace contactsProject
             else
                 Console.WriteLine("contact doesnt exists");
         }
+
+        public static void TestAddCountry(string name)
+        {
+            Country country = new Country();
+
+            country.CountryName = name;
+            if (country.AddNewCountry())
+                Console.WriteLine("sucess");
+            else
+                Console.WriteLine("failure");
+
+            PrintCountry(country);
+        }
+
+        public static void PrintCountry(Country country)
+        {
+            Console.WriteLine($"country name : {country.CountryName}");
+            Console.WriteLine($"country id : {country.CountryID}");
+        }
         static void Main(string[] args)
         {
-            //PrintContactCard(Contact.FindContact(2));
 
-            //Contact contact = new Contact();
-            //contact.FirstName = "john";
-            //contact.LastName = "doe";
-            //contact.Phone = "33462282";
-            //contact.Email = "john@yahoo.com";
-            //contact.Address = "saint 089";
-            //contact.DateOfBirth = new DateTime(1999,1,4,5,12,55);
-            //contact.CountryID = 2;
-            //contact.ImagePath = null;
-
-
-            //if (Contact.AddContact(contact))
-            //{
-            //    Console.WriteLine("sucess");
-            //}
-            //else
-            //{
-            //    Console.WriteLine("failure");
-            //}
 
             //PrintContactCard(contact);
 
-
-
             //testUpdateContact(18);
-
 
             //TestDeleteContact(170);
 
             //TestPrintAllContacts();
 
-            TestDoesContactExists(200);
+            //TestDoesContactExists(2);
 
-            //Console.ReadKey();
+
+            TestAddCountry("egypt");
+
+
         }
     }
 }

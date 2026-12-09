@@ -1,0 +1,57 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Deployment.Internal;
+using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Security.Policy;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Contacts_dataLayer
+{
+    public static class CountriesData
+    {
+
+        public static bool AddNewCountry(ref int insertedID,string name)
+        {
+            bool success = false;
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"insert into countries(countryname) values (@countryname); select SCOPE_IDENTITY();";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@countryname", name);
+
+            int newID;
+
+            try
+            {
+                connection.Open();
+                Object obj = command.ExecuteScalar();
+
+                if (obj != null && int.TryParse(obj.ToString(), out newID))
+                {
+                    success = true;
+                    insertedID = newID;
+                }
+
+            }
+            catch(Exception e )
+            {
+                Debug.WriteLine(e.Message);
+                success = false;
+
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+        }
+    }
+}
