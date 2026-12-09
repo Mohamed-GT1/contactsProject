@@ -53,5 +53,46 @@ namespace Contacts_dataLayer
 
             return success;
         }
+
+        public static bool FindCountryByID(int countryID, out string countryname)
+        {
+            bool found = false;
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"select * from countries where countryID = @countryID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@countryID", countryID);
+
+            SqlDataReader reader = null;
+
+            countryname = "";
+
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    found = true;
+                    countryname = reader["countryname"] as string;
+                    
+                }
+
+
+            }
+            catch
+            {
+                found = false;
+            }
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+            return found;
+        }
     }
 }

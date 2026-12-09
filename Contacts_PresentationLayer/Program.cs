@@ -4,6 +4,7 @@ using System.Diagnostics;
 using Contacts_Business_Layer;
 
 
+
 namespace contactsProject
 {
     internal class Program
@@ -157,6 +158,11 @@ namespace contactsProject
                 Console.WriteLine("contact doesnt exists");
         }
 
+        public static void PrintCountry(Country country)
+        {
+            Console.WriteLine($"country name : {country.CountryName}");
+            Console.WriteLine($"country id : {country.CountryID}");
+        }
         public static void TestAddCountry(string name)
         {
             Country country = new Country();
@@ -170,11 +176,16 @@ namespace contactsProject
             PrintCountry(country);
         }
 
-        public static void PrintCountry(Country country)
+        public static void TestFindCountryById(int id)
         {
-            Console.WriteLine($"country name : {country.CountryName}");
-            Console.WriteLine($"country id : {country.CountryID}");
+            Country country = Country.FindCountryByID(id);
+
+            if (country != null)
+                PrintCountry(country);
+            else
+                Console.WriteLine("not found");
         }
+        
         static void Main(string[] args)
         {
 
@@ -190,9 +201,9 @@ namespace contactsProject
             //TestDoesContactExists(2);
 
 
-            TestAddCountry("egypt");
+            //TestAddCountry("egypt");
 
-
+            TestFindCountryById(80);
         }
     }
 }

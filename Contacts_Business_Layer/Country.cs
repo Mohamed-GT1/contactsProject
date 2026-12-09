@@ -46,5 +46,19 @@ namespace Contacts_Business_Layer
             }
 
         }
+
+        public static Country FindCountryByID(int id)
+        {
+            
+            string name;
+            if (CountriesData.FindCountryByID(id,out name))
+            {
+                return new Country(id, name);
+            }
+
+            return null;
+
+
+        } 
     }
 }
