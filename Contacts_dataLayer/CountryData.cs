@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Deployment.Internal;
 using System.Diagnostics;
 using System.Linq;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
@@ -170,6 +172,66 @@ namespace Contacts_dataLayer
 
 
             return success;
+        }
+
+        public static bool DoesCountryExists(int id)
+        {
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"select countryID from countries where countryid=@countryID";
+
+            SqlCommand command = new SqlCommand(query,connection);
+            command.Parameters.AddWithValue("@countryid", id);
+
+            bool exists = false;
+
+            try
+            {
+                connection.Open();
+                object obj = command.ExecuteScalar();
+                exists = (obj != null);
+
+            }catch(Exception e)
+            {
+                Debug.WriteLine(e.Message);
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+            return exists;
+        }
+
+        public static DataTable GetCountriesList()
+        {
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            DataTable dt = new DataTable();
+
+            string query = @"select * from countries";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            SqlDataReader reader=null;
+
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+                if (reader.HasRows)
+                    dt.Load(reader);
+
+            }catch(Exception e)
+            {
+                Debug.WriteLine(e.Message);
+            }
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+            return dt;
         }
 
     }

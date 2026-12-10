@@ -223,6 +223,36 @@ namespace contactsProject
             else
                 Console.WriteLine("failure");
         }
+
+        public static void testDoesCountryExist(int id)
+        {
+            if (Country.DoesCountryExists(id))
+            {
+                Console.WriteLine("it does exist");
+            }
+            else
+            {
+                Console.WriteLine("it does not exist");
+            }
+        }
+
+        public static void TestPrintAllCountries()
+        {
+            DataTable dt = Country.GetCountriesList();
+
+            if(dt.Rows.Count<0)
+            {
+                Console.WriteLine("ther are no data to print");
+                return;
+            }    
+
+
+            foreach( DataRow row in dt.Rows)
+            {
+                Console.WriteLine($"countryID : {row["countryID"]} , countryName : {row["countryname"]}");
+            }
+
+        }
         static void Main(string[] args)
         {
 
@@ -246,7 +276,11 @@ namespace contactsProject
 
             //TestUpdateCountry();
 
-            TestDeleteCountry(10);
+            //TestDeleteCountry(10);
+
+            //testDoesCountryExist(7);
+
+            //TestPrintAllCountries();
 
         }
     }

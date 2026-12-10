@@ -1,6 +1,7 @@
 ﻿using Contacts_dataLayer;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -75,6 +76,16 @@ namespace Contacts_Business_Layer
                 return false;
 
             return CountryData.DeleteCountry(id);
+        }
+
+        public static bool DoesCountryExists(int id)
+        {
+            return CountryData.DoesCountryExists(id);
+        }
+
+        public static DataTable GetCountriesList()
+        {
+            return CountryData.GetCountriesList();
         }
     }
 }
