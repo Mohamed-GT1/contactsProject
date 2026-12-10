@@ -241,7 +241,7 @@ namespace contactsProject
         {
             DataTable dt = Country.GetCountriesList();
 
-            if(dt.Rows.Count<0)
+            if(dt == null ||dt.Rows.Count<=0)
             {
                 Console.WriteLine("ther are no data to print");
                 return;

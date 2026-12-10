@@ -30,6 +30,9 @@ namespace Contacts_Business_Layer
 
         public bool AddNewCountry()
         {
+            if (CountryID != -1)
+                return false;
+
             if (string.IsNullOrWhiteSpace(CountryName))
                 return false;
 
@@ -64,6 +67,9 @@ namespace Contacts_Business_Layer
 
         public static Country FindCountry(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+                return null;
+
             name = name.ToLower();
             
             int id;
@@ -97,6 +103,9 @@ namespace Contacts_Business_Layer
         }
         public static bool DoesCountryExists(string name )
         {
+            if (string.IsNullOrWhiteSpace(name))
+                return false;
+
             name = name.ToLower();
 
             return CountryData.DoesCountryExists(name);

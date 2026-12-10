@@ -185,7 +185,7 @@ namespace Contacts_dataLayer
         {
             bool success = false;
 
-            if (id < 0)
+            if (id <= 0)
                 return false;
 
 
