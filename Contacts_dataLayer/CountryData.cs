@@ -56,7 +56,7 @@ namespace Contacts_dataLayer
             return success;
         }
 
-        public static bool FindCountryByID(int countryID, out string countryname)
+        public static bool FindCountry(int countryID, out string countryname)
         {
             bool found = false;
 
@@ -80,6 +80,47 @@ namespace Contacts_dataLayer
                     found = true;
                     countryname = reader["countryname"] as string;
                     
+                }
+
+
+            }
+            catch
+            {
+                found = false;
+            }
+            finally
+            {
+                reader?.Close();
+                connection?.Close();
+            }
+
+            return found;
+        }
+
+        public static bool FindCountry(string countryname , out int countryID)
+        {
+            bool found = false;
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"select * from countries where countryname = @countryname";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@countryname", countryname);
+
+            SqlDataReader reader = null;
+
+            countryID = -1;
+
+            try
+            {
+                connection.Open();
+                reader = command.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    found = true;
+                    countryID = (int)reader["countryID"];
+
                 }
 
 
@@ -192,6 +233,36 @@ namespace Contacts_dataLayer
                 exists = (obj != null);
 
             }catch(Exception e)
+            {
+                Debug.WriteLine(e.Message);
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+            return exists;
+        }
+
+        public static bool DoesCountryExists(string name)
+        {
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"select countryID from countries where countryname = @countryname";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@countryname", name);
+
+            bool exists = false;
+
+            try
+            {
+                connection.Open();
+                object obj = command.ExecuteScalar();
+                exists = (obj != null);
+
+            }
+            catch (Exception e)
             {
                 Debug.WriteLine(e.Message);
             }

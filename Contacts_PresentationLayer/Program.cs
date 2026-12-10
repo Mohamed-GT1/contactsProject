@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
 using Contacts_Business_Layer;
@@ -191,7 +192,7 @@ namespace contactsProject
 
         public static void TestFindCountryById(int id)
         {
-            Country country = Country.FindCountryByID(id);
+            Country country = Country.FindCountry(id);
 
             if (country != null)
                 PrintCountry(country);
@@ -201,7 +202,7 @@ namespace contactsProject
 
         public static void TestUpdateCountry()
         {
-            Country country = Country.FindCountryByID(7);
+            Country country = Country.FindCountry(7);
             PrintCountry(country);
 
             country.CountryName = "norway";
@@ -224,7 +225,7 @@ namespace contactsProject
                 Console.WriteLine("failure");
         }
 
-        public static void testDoesCountryExist(int id)
+        public static void TestDoesCountryExist(int id)
         {
             if (Country.DoesCountryExists(id))
             {
@@ -252,6 +253,32 @@ namespace contactsProject
                 Console.WriteLine($"countryID : {row["countryID"]} , countryName : {row["countryname"]}");
             }
 
+        }
+
+        public static void TestFindCountryByName(string name)
+        {
+            Country country = Country.FindCountry(name);
+
+            if(country != null)
+            {
+                PrintCountry(country);
+            }
+            else
+            {
+                Console.WriteLine("does not exists");
+            }
+        }
+
+        public static void TestDoesCountryExist(string name)
+        {
+            if (Country.DoesCountryExists(name))
+            {
+                Console.WriteLine("it does exist");
+            }
+            else
+            {
+                Console.WriteLine("it does not exist");
+            }
         }
         static void Main(string[] args)
         {
@@ -282,6 +309,10 @@ namespace contactsProject
 
             //TestPrintAllCountries();
 
+
+            TestFindCountryByName("egypt");
+
+            TestDoesCountryExist("united states");
         }
     }
 }

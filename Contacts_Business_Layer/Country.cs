@@ -48,11 +48,11 @@ namespace Contacts_Business_Layer
 
         }
 
-        public static Country FindCountryByID(int id)
+        public static Country FindCountry(int id)
         {
             
             string name;
-            if (CountryData.FindCountryByID(id,out name))
+            if (CountryData.FindCountry(id,out name))
             {
                 return new Country(id, name);
             }
@@ -60,8 +60,21 @@ namespace Contacts_Business_Layer
             return null;
 
 
-        } 
+        }
 
+        public static Country FindCountry(string name)
+        {
+            name = name.ToLower();
+            
+            int id;
+
+            if(CountryData.FindCountry(name,out id))
+            {
+                return new Country(id,name);
+            }
+
+            return null;
+        }
         public bool UpdateCountry()
         {
             if (CountryID == -1 || string.IsNullOrWhiteSpace(CountryName))
@@ -82,10 +95,18 @@ namespace Contacts_Business_Layer
         {
             return CountryData.DoesCountryExists(id);
         }
+        public static bool DoesCountryExists(string name )
+        {
+            name = name.ToLower();
+
+            return CountryData.DoesCountryExists(name);
+        }
 
         public static DataTable GetCountriesList()
         {
             return CountryData.GetCountriesList();
         }
+
+
     }
 }
