@@ -26,29 +26,42 @@ namespace contactsProject
             Console.WriteLine($"the countryID : {contact.CountryID}");
             Console.WriteLine($"the imagePath : {contact.ImagePath}");
         }
-
-        public static void TestAddContact()
+        public static void testFindContactByID()
         {
-            Contact contact = new Contact();
-            contact.FirstName = "john";
-            contact.LastName = "doe";
-            contact.Phone = "33462282";
-            contact.Email = "john@yahoo.com";
-            contact.Address = "saint 089";
-            contact.DateOfBirth = new DateTime(1999, 1, 4, 5, 12, 55);
-            contact.CountryID = 2;
-            contact.ImagePath = null;
+            Contact contact = Contact.FindContact(1);
 
-
-            if (contact.AddContact())
+            if (contact == null)
             {
-                Console.WriteLine("sucess");
+                Console.WriteLine("not found");
             }
             else
             {
-                Console.WriteLine("failure");
+                PrintContactCard(contact);
             }
         }
+
+                public static void TestAddContact()
+                {
+                    Contact contact = new Contact();
+                    contact.FirstName = "john";
+                    contact.LastName = "doe";
+                    contact.Phone = "33462282";
+                    contact.Email = "john@yahoo.com";
+                    contact.Address = "saint 089";
+                    contact.DateOfBirth = new DateTime(1999, 1, 4, 5, 12, 55);
+                    contact.CountryID = 2;
+                    contact.ImagePath = null;
+
+
+                    if (contact.AddContact())
+                    {
+                        Console.WriteLine("sucess");
+                    }
+                    else
+                    {
+                        Console.WriteLine("failure");
+                    }
+                }
         public static Contact ReadContactFromUser()
         {
             Contact contact = new Contact();
@@ -185,12 +198,38 @@ namespace contactsProject
             else
                 Console.WriteLine("not found");
         }
+
+        public static void TestUpdateCountry()
+        {
+            Country country = Country.FindCountryByID(7);
+            PrintCountry(country);
+
+            country.CountryName = "norway";
+
+            if (country.UpdateCountry())
+            {
+                Console.WriteLine("success");
+            }
+            else
+            {
+                Console.WriteLine("failure");
+            }
+        }
         
+        public static void TestDeleteCountry(int id)
+        {
+            if (Country.DeleteCountry(id))
+                Console.WriteLine("sucess");
+            else
+                Console.WriteLine("failure");
+        }
         static void Main(string[] args)
         {
 
 
             //PrintContactCard(contact);
+
+            //TestAddContact()
 
             //testUpdateContact(18);
 
@@ -203,7 +242,12 @@ namespace contactsProject
 
             //TestAddCountry("egypt");
 
-            TestFindCountryById(80);
+            //TestFindCountryById(80);
+
+            //TestUpdateCountry();
+
+            TestDeleteCountry(10);
+
         }
     }
 }

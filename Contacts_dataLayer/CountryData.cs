@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Contacts_dataLayer
 {
-    public static class CountriesData
+    public static class CountryData
     {
 
         public static bool AddNewCountry(ref int insertedID,string name)
@@ -94,5 +94,83 @@ namespace Contacts_dataLayer
 
             return found;
         }
+
+        public static bool UpdateCountry(int id,string name)
+        {
+            bool success = false;
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = @"
+                            UPDATE [countries]
+                               SET [countryname] = @countryname
+                             WHERE countryID = @countryID
+                            ";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@countryID", id);
+            command.Parameters.AddWithValue("@countryname", name);
+
+
+
+            try
+            {
+                connection.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+
+                if (rowsAffected > 0)
+                    success = true;
+
+
+
+            }
+            catch
+            {
+                //add error log later 
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+        }
+
+        public static bool DeleteCountry(int id)
+        {
+            bool success = false;
+
+            if (id < 0)
+                return false;
+
+
+            SqlConnection connection = DataAccessSettings.GetConnection();
+
+            string query = "delete from countries where countryID = @countryID";
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@countryID", id);
+            int rowsAffected = -1;
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+                if (rowsAffected > 0)
+                    success = true;
+            }
+            catch
+            {
+                success = false;
+            }
+            finally
+            {
+                connection?.Close();
+            }
+
+
+            return success;
+        }
+
     }
 }

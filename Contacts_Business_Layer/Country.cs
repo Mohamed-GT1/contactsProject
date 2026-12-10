@@ -33,7 +33,7 @@ namespace Contacts_Business_Layer
                 return false;
 
             int insertedID = -1;
-            bool success = CountriesData.AddNewCountry(ref insertedID, CountryName);
+            bool success = CountryData.AddNewCountry(ref insertedID, CountryName);
 
             if(success)
             {
@@ -51,7 +51,7 @@ namespace Contacts_Business_Layer
         {
             
             string name;
-            if (CountriesData.FindCountryByID(id,out name))
+            if (CountryData.FindCountryByID(id,out name))
             {
                 return new Country(id, name);
             }
@@ -60,5 +60,21 @@ namespace Contacts_Business_Layer
 
 
         } 
+
+        public bool UpdateCountry()
+        {
+            if (CountryID == -1 || string.IsNullOrWhiteSpace(CountryName))
+                return false;
+
+            return CountryData.UpdateCountry(CountryID, CountryName);
+        }
+
+        public static bool DeleteCountry(int id)
+        {
+            if (id <= 0)
+                return false;
+
+            return CountryData.DeleteCountry(id);
+        }
     }
 }
