@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -16,16 +17,18 @@ namespace Contacts_dataLayer
     public static class CountryData
     {
 
-        public static bool AddNewCountry(ref int insertedID,string name)
+        public static bool AddNewCountry(ref int insertedID,string name,string Code,string PhoneCode)
         {
             bool success = false;
             SqlConnection connection = DataAccessSettings.GetConnection();
 
-            string query = @"insert into countries(countryname) values (@countryname); select SCOPE_IDENTITY();";
+            string query = @"insert into countries(countryname,Code,PhoneCode) values (@countryname,@Code,@PhoneCode); select SCOPE_IDENTITY();";
 
             SqlCommand command = new SqlCommand(query, connection);
 
             command.Parameters.AddWithValue("@countryname", name);
+            command.Parameters.AddWithValue("@Code", (string.IsNullOrWhiteSpace(Code) ? (object)DBNull.Value : Code));
+            command.Parameters.AddWithValue("@PhoneCode", (string.IsNullOrWhiteSpace(PhoneCode) ? (object)DBNull.Value : PhoneCode ));
 
             int newID;
 
@@ -56,7 +59,7 @@ namespace Contacts_dataLayer
             return success;
         }
 
-        public static bool FindCountry(int countryID, out string countryname)
+        public static bool FindCountry(int countryID, out string countryname,out string Code,out string PhoneCode)
         {
             bool found = false;
 
@@ -69,6 +72,8 @@ namespace Contacts_dataLayer
             SqlDataReader reader = null;
 
             countryname = "";
+            Code = "";
+            PhoneCode = "";
 
             try
             {
@@ -79,6 +84,8 @@ namespace Contacts_dataLayer
                 {
                     found = true;
                     countryname = reader["countryname"] as string;
+                    Code = reader["Code"] as string;
+                    PhoneCode = reader["PhoneCode"] as string;
                     
                 }
 
@@ -97,7 +104,7 @@ namespace Contacts_dataLayer
             return found;
         }
 
-        public static bool FindCountry(string countryname , out int countryID)
+        public static bool FindCountry(string countryname , out int countryID,out string code , out string phoneCode)
         {
             bool found = false;
 
@@ -110,6 +117,8 @@ namespace Contacts_dataLayer
             SqlDataReader reader = null;
 
             countryID = -1;
+            code = "";
+            phoneCode = "";
 
             try
             {
@@ -120,6 +129,8 @@ namespace Contacts_dataLayer
                 {
                     found = true;
                     countryID = (int)reader["countryID"];
+                    code = reader["code"] as string;
+                    phoneCode = reader["phoneCode"] as string;
 
                 }
 
@@ -138,7 +149,7 @@ namespace Contacts_dataLayer
             return found;
         }
 
-        public static bool UpdateCountry(int id,string name)
+        public static bool UpdateCountry(int id,string name,string code,string phoneCode)
         {
             bool success = false;
 
@@ -146,7 +157,9 @@ namespace Contacts_dataLayer
 
             string query = @"
                             UPDATE [countries]
-                               SET [countryname] = @countryname
+                               SET [countryname] = @countryname,
+                                   [Code] = @Code,
+                                   [PhoneCode] = @PhoneCode
                              WHERE countryID = @countryID
                             ";
 
@@ -154,6 +167,8 @@ namespace Contacts_dataLayer
 
             command.Parameters.AddWithValue("@countryID", id);
             command.Parameters.AddWithValue("@countryname", name);
+            command.Parameters.AddWithValue("@Code", (string.IsNullOrWhiteSpace(code) ? (object)DBNull.Value : code));
+            command.Parameters.AddWithValue("@PhoneCode", (string.IsNullOrWhiteSpace(phoneCode) ? (object)DBNull.Value : phoneCode));
 
 
 
@@ -168,9 +183,9 @@ namespace Contacts_dataLayer
 
 
             }
-            catch
+            catch(Exception e )
             {
-                //add error log later 
+                Debug.WriteLine(e.Message);
             }
             finally
             {

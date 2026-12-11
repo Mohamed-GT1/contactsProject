@@ -41,7 +41,7 @@ namespace contactsProject
             }
         }
 
-                public static void TestAddContact()
+        public static void TestAddContact()
                 {
                     Contact contact = new Contact();
                     contact.FirstName = "john";
@@ -172,16 +172,24 @@ namespace contactsProject
                 Console.WriteLine("contact doesnt exists");
         }
 
+
+
         public static void PrintCountry(Country country)
         {
             Console.WriteLine($"country name : {country.CountryName}");
             Console.WriteLine($"country id : {country.CountryID}");
+            Console.WriteLine($"country Code : {country.Code}");
+            Console.WriteLine($"country PhoneCode : {country.PhoneCode}");
         }
-        public static void TestAddCountry(string name)
+        public static void TestAddCountry(string name,string Code,string PhoneCode)
         {
             Country country = new Country();
 
             country.CountryName = name;
+            country.Code = Code;
+            country.PhoneCode = PhoneCode;
+
+
             if (country.AddNewCountry())
                 Console.WriteLine("sucess");
             else
@@ -202,10 +210,12 @@ namespace contactsProject
 
         public static void TestUpdateCountry()
         {
-            Country country = Country.FindCountry(7);
+            Country country = Country.FindCountry(14);
             PrintCountry(country);
 
-            country.CountryName = "norway";
+            country.CountryName = "sweden";
+            country.Code = "SWE";
+            country.PhoneCode = "46";
 
             if (country.UpdateCountry())
             {
@@ -250,7 +260,7 @@ namespace contactsProject
 
             foreach( DataRow row in dt.Rows)
             {
-                Console.WriteLine($"countryID : {row["countryID"]} , countryName : {row["countryname"]}");
+                Console.WriteLine($"countryID : {row["countryID"]} , countryName : {row["countryname"]} , Code : {row["code"]} , PhoneCode : {row["phoneCode"]} ");
             }
 
         }
@@ -297,22 +307,25 @@ namespace contactsProject
             //TestDoesContactExists(2);
 
 
-            //TestAddCountry("egypt");
+            //TestAddCountry("jordan","JOR","");
 
-            //TestFindCountryById(80);
+            //TestFindCountryById(1);
 
             //TestUpdateCountry();
 
-            //TestDeleteCountry(10);
+            //TestDeleteCountry(14);
 
-            //testDoesCountryExist(7);
+            //TestDoesCountryExist(7);
 
             //TestPrintAllCountries();
 
 
-            TestFindCountryByName("egypt");
+            //TestFindCountryByName("egypt");
 
-            TestDoesCountryExist("united states");
+            //TestDoesCountryExist("united states");
+
+          
+
         }
     }
 }

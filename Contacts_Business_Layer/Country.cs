@@ -15,18 +15,27 @@ namespace Contacts_Business_Layer
 
         public string CountryName { get;  set; }
 
+        public string Code { get; set; }
+
+        public string PhoneCode { get; set; }
+
         public Country()
         {
             CountryID = -1;
             CountryName = "";
+            Code = "";
+            PhoneCode = "";
         }
 
-        private Country(int ID , string name)
+        private Country(int ID , string name,string code,string phoneCode)
         {
             CountryID = ID;
             CountryName = name;
+            Code = code;
+            PhoneCode = phoneCode;
         }
 
+     
 
         public bool AddNewCountry()
         {
@@ -37,7 +46,7 @@ namespace Contacts_Business_Layer
                 return false;
 
             int insertedID = -1;
-            bool success = CountryData.AddNewCountry(ref insertedID, CountryName);
+            bool success = CountryData.AddNewCountry(ref insertedID, CountryName,Code,PhoneCode);
 
             if(success)
             {
@@ -55,13 +64,14 @@ namespace Contacts_Business_Layer
         {
             
             string name;
-            if (CountryData.FindCountry(id,out name))
+            string Code;
+            string phoneCode;
+            if (CountryData.FindCountry(id,out name,out Code,out phoneCode))
             {
-                return new Country(id, name);
+                return new Country(id, name,Code,phoneCode);
             }
 
             return null;
-
 
         }
 
@@ -73,10 +83,12 @@ namespace Contacts_Business_Layer
             name = name.ToLower();
             
             int id;
+            string code;
+            string phoneCode; 
 
-            if(CountryData.FindCountry(name,out id))
+            if (CountryData.FindCountry(name,out id,out code, out phoneCode))
             {
-                return new Country(id,name);
+                return new Country(id,name,code,phoneCode);
             }
 
             return null;
@@ -86,7 +98,7 @@ namespace Contacts_Business_Layer
             if (CountryID == -1 || string.IsNullOrWhiteSpace(CountryName))
                 return false;
 
-            return CountryData.UpdateCountry(CountryID, CountryName);
+            return CountryData.UpdateCountry(CountryID, CountryName,Code,PhoneCode);
         }
 
         public static bool DeleteCountry(int id)
