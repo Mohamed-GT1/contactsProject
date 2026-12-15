@@ -108,6 +108,7 @@
             this.PBImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PBImage.TabIndex = 8;
             this.PBImage.TabStop = false;
+            this.PBImage.BackgroundImageChanged += new System.EventHandler(this.PBImage_BackgroundImageChanged);
             // 
             // LLAddImage
             // 

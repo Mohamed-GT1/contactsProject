@@ -38,5 +38,31 @@ namespace ContactsProject_WinForm_PresentationLayer
             LoadContactsIntoDataGridView(DGVViewContacts);
            
         }
+
+        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int selectedID = (int)(DGVViewContacts.SelectedRows[0].Cells[0].Value);
+            FRMAddEdit frm = new FRMAddEdit(selectedID);
+            frm.ShowDialog();
+            LoadContactsIntoDataGridView(DGVViewContacts);
+
+
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            int IDToDelete = (int)DGVViewContacts.SelectedRows[0].Cells[0].Value;
+            if(MessageBox.Show("are you sure you want to delete contact of ID " +  IDToDelete +" ?","Confirm Deletion",MessageBoxButtons.YesNo) == DialogResult.Yes)
+            {
+                Contact.DeleteContact(IDToDelete);
+                MessageBox.Show("successfully deleted");
+            }
+            else
+            {
+                MessageBox.Show("Deletion Cancelled");
+            }
+
+            LoadContactsIntoDataGridView(DGVViewContacts);
+        }
     }
 }

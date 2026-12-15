@@ -28,9 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.DGVViewContacts = new System.Windows.Forms.DataGridView();
             this.BTNAddContact = new System.Windows.Forms.Button();
+            this.CMSDataGridView = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.DGVViewContacts)).BeginInit();
+            this.CMSDataGridView.SuspendLayout();
             this.SuspendLayout();
             // 
             // DGVViewContacts
@@ -40,9 +45,12 @@
             this.DGVViewContacts.AllowUserToOrderColumns = true;
             this.DGVViewContacts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.DGVViewContacts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVViewContacts.ContextMenuStrip = this.CMSDataGridView;
             this.DGVViewContacts.Location = new System.Drawing.Point(12, 22);
+            this.DGVViewContacts.MultiSelect = false;
             this.DGVViewContacts.Name = "DGVViewContacts";
             this.DGVViewContacts.ReadOnly = true;
+            this.DGVViewContacts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.DGVViewContacts.Size = new System.Drawing.Size(955, 463);
             this.DGVViewContacts.TabIndex = 0;
             // 
@@ -56,6 +64,28 @@
             this.BTNAddContact.UseVisualStyleBackColor = true;
             this.BTNAddContact.Click += new System.EventHandler(this.BTNAddContact_Click);
             // 
+            // CMSDataGridView
+            // 
+            this.CMSDataGridView.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.editToolStripMenuItem,
+            this.deleteToolStripMenuItem});
+            this.CMSDataGridView.Name = "CMSDataGridView";
+            this.CMSDataGridView.Size = new System.Drawing.Size(181, 70);
+            // 
+            // editToolStripMenuItem
+            // 
+            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
+            this.editToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.editToolStripMenuItem.Text = "Edit";
+            this.editToolStripMenuItem.Click += new System.EventHandler(this.editToolStripMenuItem_Click);
+            // 
+            // deleteToolStripMenuItem
+            // 
+            this.deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            this.deleteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.deleteToolStripMenuItem.Text = "Delete";
+            this.deleteToolStripMenuItem.Click += new System.EventHandler(this.deleteToolStripMenuItem_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -67,6 +97,7 @@
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.DGVViewContacts)).EndInit();
+            this.CMSDataGridView.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -75,6 +106,9 @@
 
         private System.Windows.Forms.DataGridView DGVViewContacts;
         private System.Windows.Forms.Button BTNAddContact;
+        private System.Windows.Forms.ContextMenuStrip CMSDataGridView;
+        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
     }
 }
 
