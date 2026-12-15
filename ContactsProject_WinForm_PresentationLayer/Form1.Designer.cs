@@ -28,21 +28,53 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.DGVViewContacts = new System.Windows.Forms.DataGridView();
+            this.BTNAddContact = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.DGVViewContacts)).BeginInit();
             this.SuspendLayout();
+            // 
+            // DGVViewContacts
+            // 
+            this.DGVViewContacts.AllowUserToAddRows = false;
+            this.DGVViewContacts.AllowUserToDeleteRows = false;
+            this.DGVViewContacts.AllowUserToOrderColumns = true;
+            this.DGVViewContacts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.DGVViewContacts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGVViewContacts.Location = new System.Drawing.Point(12, 22);
+            this.DGVViewContacts.Name = "DGVViewContacts";
+            this.DGVViewContacts.ReadOnly = true;
+            this.DGVViewContacts.Size = new System.Drawing.Size(955, 463);
+            this.DGVViewContacts.TabIndex = 0;
+            // 
+            // BTNAddContact
+            // 
+            this.BTNAddContact.Location = new System.Drawing.Point(1029, 421);
+            this.BTNAddContact.Name = "BTNAddContact";
+            this.BTNAddContact.Size = new System.Drawing.Size(149, 64);
+            this.BTNAddContact.TabIndex = 1;
+            this.BTNAddContact.Text = "Add Contact";
+            this.BTNAddContact.UseVisualStyleBackColor = true;
+            this.BTNAddContact.Click += new System.EventHandler(this.BTNAddContact_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(943, 548);
+            this.ClientSize = new System.Drawing.Size(1204, 498);
+            this.Controls.Add(this.BTNAddContact);
+            this.Controls.Add(this.DGVViewContacts);
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.DGVViewContacts)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
+
+        private System.Windows.Forms.DataGridView DGVViewContacts;
+        private System.Windows.Forms.Button BTNAddContact;
     }
 }
 

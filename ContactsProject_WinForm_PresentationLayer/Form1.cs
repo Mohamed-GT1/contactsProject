@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Contacts_Business_Layer;
+
 
 
 namespace ContactsProject_WinForm_PresentationLayer
@@ -18,9 +20,23 @@ namespace ContactsProject_WinForm_PresentationLayer
             InitializeComponent();
         }
 
+        private static void LoadContactsIntoDataGridView(DataGridView dgv)
+        {
+            dgv.DataSource = Contact.GetContactsList();
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
+            LoadContactsIntoDataGridView(DGVViewContacts);
+        }
 
+        private void BTNAddContact_Click(object sender, EventArgs e)
+        {
+            FRMAddEdit frm = new FRMAddEdit();
+            frm.ShowDialog();
+
+            LoadContactsIntoDataGridView(DGVViewContacts);
+           
         }
     }
 }
