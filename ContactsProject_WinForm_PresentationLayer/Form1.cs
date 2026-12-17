@@ -41,6 +41,12 @@ namespace ContactsProject_WinForm_PresentationLayer
 
         private void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if(DGVViewContacts.RowCount == 0 || DGVViewContacts.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("error");
+                return;
+            }
+
             int selectedID = (int)(DGVViewContacts.SelectedRows[0].Cells[0].Value);
             FRMAddEdit frm = new FRMAddEdit(selectedID);
             frm.ShowDialog();
@@ -51,11 +57,19 @@ namespace ContactsProject_WinForm_PresentationLayer
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            if (DGVViewContacts.RowCount == 0 || DGVViewContacts.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("error");
+                return;
+            }
+
             int IDToDelete = (int)DGVViewContacts.SelectedRows[0].Cells[0].Value;
             if(MessageBox.Show("are you sure you want to delete contact of ID " +  IDToDelete +" ?","Confirm Deletion",MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                Contact.DeleteContact(IDToDelete);
-                MessageBox.Show("successfully deleted");
+                if (Contact.DeleteContact(IDToDelete))
+                    MessageBox.Show("successfully deleted");
+                else
+                    MessageBox.Show("Error , couldnt delete");
             }
             else
             {

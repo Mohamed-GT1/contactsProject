@@ -43,6 +43,9 @@
             this.DGVViewContacts.AllowUserToAddRows = false;
             this.DGVViewContacts.AllowUserToDeleteRows = false;
             this.DGVViewContacts.AllowUserToOrderColumns = true;
+            this.DGVViewContacts.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.DGVViewContacts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.DGVViewContacts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.DGVViewContacts.ContextMenuStrip = this.CMSDataGridView;
@@ -56,6 +59,7 @@
             // 
             // BTNAddContact
             // 
+            this.BTNAddContact.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.BTNAddContact.Location = new System.Drawing.Point(1029, 421);
             this.BTNAddContact.Name = "BTNAddContact";
             this.BTNAddContact.Size = new System.Drawing.Size(149, 64);
@@ -70,7 +74,7 @@
             this.editToolStripMenuItem,
             this.deleteToolStripMenuItem});
             this.CMSDataGridView.Name = "CMSDataGridView";
-            this.CMSDataGridView.Size = new System.Drawing.Size(181, 70);
+            this.CMSDataGridView.Size = new System.Drawing.Size(108, 48);
             // 
             // editToolStripMenuItem
             // 
@@ -94,7 +98,7 @@
             this.Controls.Add(this.BTNAddContact);
             this.Controls.Add(this.DGVViewContacts);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "Contacts";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.DGVViewContacts)).EndInit();
             this.CMSDataGridView.ResumeLayout(false);

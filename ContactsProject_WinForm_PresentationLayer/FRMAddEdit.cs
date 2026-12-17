@@ -27,10 +27,19 @@ namespace ContactsProject_WinForm_PresentationLayer
             {
                 _contact = new Contact();
                 this.Text = "Add New Contact";
+
+                DTPDateOfBirth.Value = DateTime.Now;
             }
             else
             {
                 _contact = Contact.FindContact(contactID);
+
+                if(_contact == null)
+                {
+                    MessageBox.Show("contact does not exist");
+                    return;
+                }
+
                 this.Text = "Edit Contact";
                 txtContactID.Text = _contact.ContactID.ToString();
                 txtFirstName.Text = _contact.FirstName;
@@ -39,7 +48,11 @@ namespace ContactsProject_WinForm_PresentationLayer
                 txtEmail.Text = _contact.Email;
                 txtAddress.Text = _contact.Address;
                 DTPDateOfBirth.Value = _contact.DateOfBirth ?? DateTime.Now;
-                cbCountry.SelectedIndex = cbCountry.FindStringExact(Country.FindCountry(_contact.CountryID).CountryName);
+
+                Country country = Country.FindCountry(_contact.CountryID);  //want to change this 
+                if (country == null) { MessageBox.Show("error with country"); return; }
+                cbCountry.SelectedIndex = cbCountry.FindStringExact(country.CountryName);
+
                 PBImage.ImageLocation = _contact.ImagePath;
 
 
@@ -125,7 +138,8 @@ namespace ContactsProject_WinForm_PresentationLayer
                 if (_contact.UpdateContact())
                 {
                     MessageBox.Show("Contact updated successfully");
-                    
+                    this.Close();
+
                 }
                 else
                 {
@@ -139,18 +153,19 @@ namespace ContactsProject_WinForm_PresentationLayer
 
                 if (_contact.AddContact())
                 {
-                    MessageBox.Show("Contact added successFully");
+                    MessageBox.Show("Contact added successFully\nCustomer ID : "+_contact.ContactID);
+                    this.Close();
                 }
                 else
                 {
                     MessageBox.Show("Contact not added");
                 }
 
-                txtContactID.Text = _contact.ContactID.ToString();
+                
 
             }
 
-            this.Close();
+            
         }
         private void LoadCountriesIntoComboBox(ComboBox comboBox)
         {
@@ -162,6 +177,8 @@ namespace ContactsProject_WinForm_PresentationLayer
 
         private void FRMAddEdit_Load(object sender, EventArgs e)
         {
+            if (_contact == null)
+                this.Close();
 
             RefreshLinkLabelRemoveVisibility();
 
@@ -169,20 +186,21 @@ namespace ContactsProject_WinForm_PresentationLayer
 
         private void LLAddImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            { 
             openFileDialog.Filter = "images (*.jpg) | *.jpg";
-            if(openFileDialog.ShowDialog() == DialogResult.OK)
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
             {
                 PBImage.ImageLocation = openFileDialog.FileName;
             }
 
             RefreshLinkLabelRemoveVisibility();
-
+            }
         }
 
         private void RefreshLinkLabelRemoveVisibility()
         {
-            LLRemoveImage.Visible = PBImage.ImageLocation != null;
+            LLRemoveImage.Visible = !String.IsNullOrWhiteSpace(PBImage.ImageLocation);
         }
 
         private void LLRemoveImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -192,11 +210,7 @@ namespace ContactsProject_WinForm_PresentationLayer
             RefreshLinkLabelRemoveVisibility();
         }
 
-        private void PBImage_BackgroundImageChanged(object sender, EventArgs e)
-        {
-            
-          
-        }
+       
 
         private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
         {

@@ -112,7 +112,6 @@
             this.PBImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PBImage.TabIndex = 8;
             this.PBImage.TabStop = false;
-            this.PBImage.BackgroundImageChanged += new System.EventHandler(this.PBImage_BackgroundImageChanged);
             // 
             // LLAddImage
             // 
@@ -247,7 +246,7 @@
             this.DTPDateOfBirth.Name = "DTPDateOfBirth";
             this.DTPDateOfBirth.Size = new System.Drawing.Size(222, 36);
             this.DTPDateOfBirth.TabIndex = 21;
-            this.DTPDateOfBirth.Value = new System.DateTime(2026, 12, 15, 13, 29, 10, 0);
+            this.DTPDateOfBirth.Value = new System.DateTime(2026, 12, 17, 0, 0, 0, 0);
             // 
             // errorProvider1
             // 
