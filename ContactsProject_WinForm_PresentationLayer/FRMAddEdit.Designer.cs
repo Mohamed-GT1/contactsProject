@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.txtContactID = new System.Windows.Forms.TextBox();
             this.txtFirstName = new System.Windows.Forms.TextBox();
             this.txtLastName = new System.Windows.Forms.TextBox();
@@ -48,7 +49,9 @@
             this.BTNSave = new System.Windows.Forms.Button();
             this.cbCountry = new System.Windows.Forms.ComboBox();
             this.DTPDateOfBirth = new System.Windows.Forms.DateTimePicker();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.PBImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // txtContactID
@@ -83,6 +86,7 @@
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(222, 36);
             this.txtPhone.TabIndex = 3;
+            this.txtPhone.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPhone_KeyPress);
             // 
             // txtEmail
             // 
@@ -245,6 +249,11 @@
             this.DTPDateOfBirth.TabIndex = 21;
             this.DTPDateOfBirth.Value = new System.DateTime(2026, 12, 15, 13, 29, 10, 0);
             // 
+            // errorProvider1
+            // 
+            this.errorProvider1.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
+            this.errorProvider1.ContainerControl = this;
+            // 
             // FRMAddEdit
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -274,6 +283,7 @@
             this.Text = "FRMAddEdit";
             this.Load += new System.EventHandler(this.FRMAddEdit_Load);
             ((System.ComponentModel.ISupportInitialize)(this.PBImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -301,5 +311,6 @@
         private System.Windows.Forms.Button BTNSave;
         private System.Windows.Forms.ComboBox cbCountry;
         private System.Windows.Forms.DateTimePicker DTPDateOfBirth;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
     }
 }

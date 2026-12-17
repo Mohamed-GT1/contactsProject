@@ -48,9 +48,67 @@ namespace ContactsProject_WinForm_PresentationLayer
             
 
         }
+        public bool ValidateInputs()
+        {
+            errorProvider1.Clear();
+            errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
 
+            bool Valid = true;
+
+
+            if (string.IsNullOrWhiteSpace(txtFirstName.Text))
+            {
+                errorProvider1.SetError(txtFirstName, "required");
+                Valid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtLastName.Text))
+            {
+                errorProvider1.SetError(txtLastName, "required");
+                Valid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtEmail.Text))
+            {
+                errorProvider1.SetError(txtEmail, "required");
+                Valid = false;
+            }
+            else if (!txtEmail.Text.Contains("@"))
+            {
+                errorProvider1.SetError(txtEmail, "not a valid email");
+                Valid = false;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPhone.Text))
+            {
+                errorProvider1.SetError(txtPhone, "required");
+                Valid = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtAddress.Text))
+            {
+                errorProvider1.SetError(txtAddress, "required");
+                Valid = false;
+            }
+
+            if(DTPDateOfBirth.Value.Date > DateTime.Now.Date)
+            {
+                errorProvider1.SetError(DTPDateOfBirth, "invalid date");
+                Valid = false;
+            }
+
+            if (cbCountry.SelectedItem == null)
+            {
+                errorProvider1.SetError(cbCountry, "must choose a country");
+                Valid = false;
+            }
+            
+
+            return Valid;
+        }
         private void BTNSave_Click(object sender, EventArgs e)
         {
+            if (!ValidateInputs())
+                return;
 
             _contact.FirstName = txtFirstName.Text;
             _contact.LastName = txtLastName.Text;
@@ -67,7 +125,7 @@ namespace ContactsProject_WinForm_PresentationLayer
                 if (_contact.UpdateContact())
                 {
                     MessageBox.Show("Contact updated successfully");
-                   
+                    
                 }
                 else
                 {
@@ -91,6 +149,8 @@ namespace ContactsProject_WinForm_PresentationLayer
                 txtContactID.Text = _contact.ContactID.ToString();
 
             }
+
+            this.Close();
         }
         private void LoadCountriesIntoComboBox(ComboBox comboBox)
         {
@@ -136,6 +196,19 @@ namespace ContactsProject_WinForm_PresentationLayer
         {
             
           
+        }
+
+        private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+                errorProvider1.SetError(txtPhone, "must be a number");
+            }
+            else
+            {
+                errorProvider1.SetError(txtPhone, "");
+            }
         }
     }
 }
